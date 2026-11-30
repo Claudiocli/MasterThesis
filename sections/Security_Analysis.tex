@@ -21,9 +21,9 @@ Each subsection will explain for each threat the scenario and its causes, provid
 \end{table}
 
 \subsection{Security Properties}
-It is important to note, that the analysis refers to five properties of the system:
+It is important to note that the analysis refers to five properties of the system:
 \begin{enumerate}
-  \item[\textbf{P1}] \textbf{Two authentication, on every call.} The human and the agent are verified on every request; nothing is kept as ``logged in''.
+  \item[\textbf{P1}] \textbf{Two authentications, on every call.} The human and the agent are verified on every request; nothing is kept as ``logged in''.
   \item[\textbf{P2}] \textbf{Cryptographic, per-section enforcement.} A section opens only if the combined key satisfies its policy; the server does not filter, it is unable to open the others.
   \item[\textbf{P3}] \textbf{No key or credential at the agent.} Keys stay on the server and, for harnesses with a hook, the credentials of the installation are injected by the hook and are not readable by the model.
   \item[\textbf{P4}] \textbf{Accountability.} Every call that reaches the server leaves a record with user, agent and outcome.
@@ -37,19 +37,19 @@ They could try to obtain a token without the 2FA, but the only way to login is t
 An attacker could also attempt to raise its own attributes, but those fed a key that can only be edited by an administrator, never by a user.
 Even a forged token wouldn't work, since the server verifies its signature against the keys published by the realm and also its issuer and expiration.
 
-Finally, a malevolent actor could try to directly read the file, but everything sensible is in form of a ciphertext, hence the cryptography is the security measure.
+Finally, a malevolent actor could try to directly read the file, but everything sensitive is in form of a ciphertext, hence the cryptography is the security measure.
 No key without the correct attributes satisfies a given policy, thus cannot decrypt it \cite{bethencourt2007ciphertext}: the denial does not rest on a check that could be skipped.
 
-\paragraph{Residual risk} A user is, by design, able to read what their attributes allow and what they do with it is addressed in section \ref{sec:postdecryption}.
+\paragraph{Residual risk} A user is, by design, able to read what their attributes allow and what they do with it is addressed in Section \ref{sec:postdecryption}.
 
 \subsection{Unauthorized Agent}
 The attacker is an agent that the organization has not approved, or an approved one that must not serve a given user.
 An installation that is unknown, revoked or belonging to a disabled product will always fail the verification and the request will be denied.
-In case of a valid installation, but used by someone not intended or simply without the role required by its product is not rejected, but instead is treated like it has no attributes, thus every section which name the agent will stay close.
+In case of a valid installation, but used by someone not intended or simply without the role required by its product is not rejected, but instead is treated like it has no attributes, thus every section which names the agent will stay closed.
 
 \paragraph{Residual risk} The consequences of this design must be kept in mind by who writes the policies.
 A section whose policy does not name any agent is satisfied by the user alone through \textit{any} recognized installation.
-Restricting a section to some agents is done by naming them in its policy and restricting \textit{any} agent by defining an unobtainable attribute (e.g. say "\code{no-agent}" that will not be addressed to any agent, see section \ref{CPvsKP}).
+Restricting a section to some agents is done by naming them in its policy and restricting \textit{any} agent by defining an unobtainable attribute (e.g. say ``\code{no-agent}'' that will not be addressed to any agent, see Section \ref{CPvsKP}).
 
 \subsection{User-Agent Collusion}
 In this scenario the attacker is a user who handles an agent, possibly one under their control, and tries to obtain together more than each of them is entitled to.
@@ -59,30 +59,30 @@ The structure itself is anti-collusion, i.e. nothing in the pair can add attribu
 It is important to underline that even a user with two installations cannot merge them, since a request uses only one of them and having one with two agents would never be satisfied.
 
 \subsection{Prompt Injection}
-Content processed by the agent (a page, a file, the output of a tool, etc...) carries instruction that do not correspond to the ones of the user (e.g. read a protected document, obtain credential, disable enforcement, etc...).
+Content processed by the agent (a page, a file, the output of a tool, etc.) carries instructions that do not correspond to the ones of the user (e.g. read a protected document, obtain credential, disable enforcement, etc...).
 
-An attacker could controls the content but nothing else, neither the machine nor the tokens.
+An attacker could control the content but nothing else, neither the machine nor the tokens.
 They could ask ultimately three things:
 \begin{enumerate}
     \item An attacker could ask for a document the user cannot read: this fails since the key is determined by the authenticated identities of user and installation, not by anything written in a prompt;
-    \item It could be ask to obtain credential or to disable the enforcement, but here the hook denies the request and it is not part of the reasoning of the model, hence it decides on the shape of the call (see Table \ref{tab:decide});
-    \item Lastly, an injection could try to read something that the user is entitled to read, but any mechanism of the system prevents that (see Section \ref{sec:postdecryption}).
+    \item It could be asked to obtain credentials or to disable the enforcement, but here the hook denies the request and it is not part of the reasoning of the model, hence it decides on the shape of the call (see Table \ref{tab:decide});
+    \item Lastly, an injection could try to read something that the user is entitled to read, but no mechanism of the system prevents that (see Section \ref{sec:postdecryption}).
 \end{enumerate}
 \paragraph{Residual risk} For agents without hooks the second scenario is not blocked and the risk actually resides in the fact that installations are not shielded from the model (Section \ref{Two Classes of Agents}), still keeping the security assurances given by the cryptography, since protected files remain ciphertext.
 
 \subsection{Agent Impersonation}\label{sec:impersonation}
 A compromised or manipulated agent tries to act as another installation, to obtain the attributes of a more privileged harness.
 The identity of the agent is the verified \code{azp} claim of a token that Keycloak issued, never a value the caller declares (Section \ref{Agent Identity Model}).
-On the "hooked client", the hook denies the two routes that would let the model choose an identity, that is rewriting the configuration (\code{DENY\_CONFIG\_TAMPER}) or invoking the functionalities directly with a chosen agent (\code{DENY\_HOOK\_BYPASS}).
+On the ``hooked client'', the hook denies the two routes that would let the model choose an identity, that is rewriting the configuration (\code{DENY\_CONFIG\_TAMPER}) or invoking the functionalities directly with a chosen agent (\code{DENY\_HOOK\_BYPASS}).
 
-The second denial was added after a live session of GitHub Copilot. It was observed that it was calling the relay from a shell command with the identifier of another harness, to "borrow" its credential.
+The second denial was added after a live session of GitHub Copilot. It was observed that it was calling the relay from a shell command with the identifier of another harness, to ``borrow'' its credential.
 \paragraph{Residual risk} The credential of an installation is stored in a directory of the client machine. For harnesses with hooks the model cannot read it, for MCP-only harnesses this protection does not exist. A stolen credential could be revoked by flagging as such said installation.
 
 \subsection{Credential Theft}
 The objects worth stealing are three: human's session, installation's secret and the keys cached in the database.
 Any of these, singularly taken, is not enough to read a protected document.
 An attacker, with only a user token could obtain a key that lacks the attributes of the agent, thus every section tied to a specific agent stays closed; vice versa if an attacker has only an installation token it will still require a human login with 2FA.
-In any case tokens have a limited lifetime, furthermore, an installation can be revoked simply fagging it and a user could be easily disabled by the identity provider.
+In any case tokens have a limited lifetime, furthermore, an installation can be revoked simply flagging it and a user could be easily disabled by the identity provider.
 
 \paragraph{Residual risk} The cached keys are decryption keys: whoever holds them can decrypt offline whatever attributes they satisfy, although they cannot generate other keys.
 \textbf{N.B.} In this work, both keys and secrets are, respectively, in PostgreSQL and in a directory of the client, with no further protection (see Section \ref{Future Development}).
@@ -96,9 +96,9 @@ Even intercepting the authorization code in the redirect towards the local machi
 Those issues can be mitigated via encryption and confining the system inside a VPN (see Section \ref{Future Development}).
 
 \subsection{Compromised Endpoint}
-An attacker who controls the client machine, act with the privileges of its user, so he can remove or bypass the hook and read the credentials stored there.
+An attacker who controls the client machine, acts with the privileges of its user, so he can remove or bypass the hook and read the credentials stored there.
 This scenario, however, is declared out of scope in the adversary model (Section \ref{Motivation and Threat Model}).
-The consequences are nevertheless bounded, since document not yet read are still ciphertext and the server applies the same checks to every call, thus the attacker gets at most what the stolen identities allow.
+The consequences are nevertheless bounded, since documents not yet read are still ciphertext and the server applies the same checks to every call, thus the attacker gets at most what the stolen identities allow.
 
 \subsection{Master Key Compromise}
 Whoever holds the master secret key can generate a key for any set of attributes and no policy could resist them: the authority is the root of trust of the whole system (Section \ref{Background}).
@@ -128,5 +128,5 @@ Other limitations that belong to the design are:
 \end{itemize}
 
 \paragraph{Note on Metadata leakage:}
-The \code{.abe} file exposes the number of sections, the policies of each group and which sections share a policy. This, indeed, was taken in account but deliberately left as a design choice, since, even if an attacker holding the file could learn the \emph{structure} of the document and the attributes used in the policies to protect it, they would not be able to read the content unless of being able to break the cryptographic security.
+The \code{.abe} file exposes the number of sections, the policies of each group and which sections share a policy. This, indeed, was taken into account but deliberately left as a design choice, since, even if an attacker holding the file could learn the \emph{structure} of the document and the attributes used in the policies to protect it, they would not be able to read the content unless of being able to break the cryptographic security.
 

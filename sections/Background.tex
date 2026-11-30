@@ -1,5 +1,5 @@
 \subsection{Attribute-Based Encryption}\label{ABE}
-Attribute-Based Encryption, as the name suggest, is a type of encryption that enforce an access control via attributes and authorization policies. The secret key of a user and the ciphertext are both dependent by attributes.
+Attribute-Based Encryption, as the name suggests, is a type of encryption that enforces an access control via attributes and authorization policies. The secret key of a user and the ciphertext are both dependent by attributes.
 
 First proposed as a concept in 1984 to avoid distributing certificates as Identity-Based Encryption, it was later improved and implemented in the first years of 2000s becoming Attribute-Based Encryption; it presents two main types of encryption schemes: the \textbf{key-policy attribute-based encryption (KP-ABE)} \cite{goyal2006attribute} and the \textbf{ciphertext-policy attribute-based encryption (CP-ABE)} \cite{bethencourt2007ciphertext}.
 
@@ -17,7 +17,7 @@ The signature scheme abide the following verification condition \cite{shamir1984
 \begin{equation}
     s^e = i \cdot t^{f(t,m)} \mod{n}
 \end{equation}
-Where 
+where
 \begin{itemize}
     \item $m$ is the message,
     \item $s,t$ is the signature,
@@ -29,14 +29,14 @@ Where
 
 IBE applications are quite immediate to understand, for example, the ability to ensure that only a given person could read a message, without relying on the PKI, is quite remarkable. There is, anyway, a trust assumption towards the Private Key Generator (PKG), which if compromised would nullify the secrecy of every encrypted data that use its issued keys.
 
-Besides, IBE did point towards ABE; we can see how \citeauthor{sahai2005fuzzy} already introduced an ABE approach while proposing a Fuzzy Identity-Based Encryption. They did note how a system where an authority gave a user different keys for each of the attributes that describe the user could easily fall prey of collusion attacks, where multiple users combine their keys to form identities, with a combination of said attributes, that could decrypt ciphertext which none of the individual user could be able to decrypt alone \cite{sahai2005fuzzy}.
+Besides, IBE did point towards ABE; we can see how \citeauthor{sahai2005fuzzy} already introduced an ABE approach while proposing a Fuzzy Identity-Based Encryption. They did note how a system where an authority gave a user different keys for each of the attributes that describe the user could easily fall prey of collusion attacks, where multiple users combine their keys to form identities, with a combination of said attributes, that could decrypt ciphertext which none of the individual users could be able to decrypt alone \cite{sahai2005fuzzy}.
 This occurs by considering an identity as a set of attributes and, precisely for that, FIBE for the first time achieved error tolerance; it allows for a private key for an identity, say $\omega$, to decrypt a ciphertext encrypted with an identity $\omega'$ if and only if $|\omega \cap \omega'| \geq d$, where $d$ is fixed during the setup and indicates the error tolerance threshold.
 
 \citeauthor{goyal2006attribute}, later proposed a better implementation that was further expanded by \citeauthor{bethencourt2007ciphertext}, de facto introducing, respectively, KP-ABE and CP-ABE.
 \subsubsection{Ciphertext-Policy versus Key-Policy ABE}\label{CPvsKP}
 The main difference between KP and CP ABE is their approach to the policy needed to decrypt.
 While in the Key-Policy ABE the key holds the policy for the identity, in the Ciphertext-Policy ABE is the ciphertext that holds said policy.
-In other words, for a KP approach, think of a company that encrypt all its mails with the headers as attributes, say\\
+In other words, for a KP approach, think of a company that encrypts all its mails with the headers as attributes, say\\
 \noindent
 \code{\{receiver: developers, object: project-x, date: 20-dec\}}
 \noindent\\
@@ -46,7 +46,7 @@ When an analyst, for a given reason, has to read those mails it will receive a n
 \noindent\\
 This key and this key alone can decrypt the mails that satisfy the key's rule.
 
-Using CP ABE, instead, shift the policy on the document itself: for example, always in a corporate environment, the company encrypted a reserved memo already knowing who can read it, thus it encrypted the document with a policy like:\\
+Using CP ABE, instead, shifts the policy on the document itself: for example, always in a corporate environment, the company encrypted a reserved memo already knowing who can read it, thus it encrypted the document with a policy like:\\
 \noindent
 \code{(department=finance) OR (management AND security\_level > 5)}
 \noindent\\
@@ -60,7 +60,7 @@ Moreover, those implementations differ on \textbf{Encrypt}, \textbf{Key Generati
     \item \textbf{KP Encrypt:} a randomized algorithm that takes as input a message $m$, a set of attributes $\gamma$, and the public parameters $PK$. It outputs the ciphertext $E$.
     \item \textbf{KP Key Generation:} a randomized algorithm that takes as input an \textbf{Access Structure} $A$, the master key $MK$ and the public parameters $PK$. It outputs the decryption key $D$.
     \item \textbf{KP Decryption:} takes as input the ciphertext $E$, encrypted under the set $\gamma$ of attributes, the decryption key $D$ for access structure $A$ and the public parameters $PK$. It outputs the message $M\ if\ \gamma \in A$.
-    \item \textbf{CP Encrypt:} takes as input the public parameters $PK$, a message $M$, and an access structure $A$ over the universe of the attributes. The algorithm encrypt $M$ and produce a ciphertext $CT$ such that only a user that possesses a set of attributes that satisfies the access structure will be able to decrypt the message. It is assumed that the ciphertext implicitly contains $A$.
+    \item \textbf{CP Encrypt:} takes as input the public parameters $PK$, a message $M$, and an access structure $A$ over the universe of the attributes. The algorithm encrypts $M$ and produces a ciphertext $CT$ such that only a user that possesses a set of attributes that satisfies the access structure will be able to decrypt the message. It is assumed that the ciphertext implicitly contains $A$.
     \item \textbf{CP Key Generation:} takes as input the master key $MK$ and a set of attributes $S$ that describe the key. It outputs a private key $SK$.
     \item \textbf{CP Decryption:} takes as input the public parameters $PK$, a ciphertext $CT$, which contains an access policy $A$, and a private key $SK$, which is a private key for a set $S$ of attributes. If $S$ satisfies $A$ then the algorithm will decrypt $CT$ and return the message $M$.
     \item \textbf{CP Delegate:} takes as input a secret key $SK$ for some set of attributes $S$ and a set $\tilde{S} \subset S$. It outputs a secret key $SK$ for the set of attributes $\tilde{S}$. 
@@ -70,32 +70,32 @@ With KP-ABE the policy is embedded in the user's key, so it is fixed by the key 
 With CP-ABE, instead, the policy is embedded in the ciphertext, hence the decision belongs to whoever encrypts the document.
 
 Given that in PABEL the document owner must define who can read the document at encryption time, CP-ABE is the natural choice and, in fact, it is the scheme adopted in the rest of this work.
-Moreover, even if both approaches are collusion resistant (i.e. a user with attribute "finance" and another one with "management" cannot decrypt together something that they could not read alone), the well-known limits that CP-ABE implies are a good fit for our system and actually turn out to be consistent with our setting.
+Moreover, even if both approaches are collusion resistant (i.e. a user with attribute ``finance'' and another one with ``management'' cannot decrypt together something that they could not read alone), the well-known limits that CP-ABE implies are a good fit for our system and actually turn out to be consistent with our setting.
 
 First, the policy is fixed when the document is encrypted. This is acceptable here because a given policy expresses a decision taken beforehand by the company: changing it requires re-encrypting the document, an operation that neither a user nor an agent can perform. Since the decryption is not performed client-side, it also shifts the computational overhead entirely to a server.
 
 Second, the policies being monotone, which means \textit{access can only be granted and never subtracted by a negation}, is a deny-by-default behaviour that works perfectly in a scenario in which we want to \textit{specify who is permitted to read specific information}. Basically, anything that falls out of the scope prior defined by the document's owner is denied. This follows the same reasoning behind a whitelist firewall, which is generally considered safer than a blacklist one: a blacklist \textit{must} anticipate every possible threat, so whatever is not foreseen is allowed, whereas a whitelist enumerates only what is legitimate, hence whatever is not foreseen is blocked.
 
-Third, revoking keys is notoriously hard, but in our system neither the user nor the agent ever holds one: keys are kept server-side, so revoking an agent is literally a matter of deleting a database entry or updating it with a "revoked" flag.
+Third, revoking keys is notoriously hard, but in our system neither the user nor the agent ever holds one: keys are kept server-side, so revoking an agent is literally a matter of deleting a database entry or updating it with a ``revoked'' flag.
 
 Finally, CP-ABE relies on a single central authority that holds the master key; for a company that needs a single point of control and auditing, this is a feature rather than a drawback, although it places the server inside the trusted computing base.
 \subsection{Identity and Access Management}
 Identity and Access Management (IAM) is a set of processes and technologies that establish \textit{who} is making a request (authentication) and \textit{what} that party is allowed to do (authorization), keeping both decisions in a single, auditable place.
-A modern IAM typically provides a single sign-on (SSO), multi-factor authentication and a central directory of users together with their attributes (e.g. department, role, etc...).
+A modern IAM typically provides a single sign-on (SSO), multi-factor authentication and a central directory of users together with their attributes (e.g. department, role, etc.). A typical flow is shown in Figure \ref{fig:iam}.
 
 \begin{figure}[h]
   \centering
   \includegraphics[width=\textwidth]{media/diagrams/IAM.png}
-  \caption{A typical IAM flow}
+  \caption{A typical IAM flow}\label{fig:iam}
 \end{figure}
 
-This last point is the one that matters the most for this work. In CP-ABE the capabilities of a user are entirely described by its attributes, so whoever is the authoritative source of those attributes is, de facto, the one deciding which key can exists.
+This last point is the one that matters the most for this work. In CP-ABE the capabilities of a user are entirely described by its attributes, so whoever is the authoritative source of those attributes is, de facto, the one deciding which key can exist.
 Delegating this role to an IAM means that attributes are not self-declared by the user or by the agent, but asserted by a trusted party and carried in a token.
 The same idea underlies attribute-based access control in general, where the authorization to perform an operation is determined by evaluating the attributes of the subject against a policy \cite{nist800162}.
 \subsubsection{OAuth 2.0 and PKCE}
 OAuth 2.0 is an authorization framework that allows a client application to obtain limited access to a resource on behalf of a user, without ever handling the user's credentials: it is used, instead, an \textit{access token}, which denotes a specific scope and lifetime \cite{rfc6749}.
-The user authenticates against an authorization server, which issues the token to the client; the token is then presented to the server that exposes the protected resource. Tokens are often encoded as JSON Web Tokens (JWT), a compact format for representing claims between parties that can be digitally signed \cite{rfc7519}
-Is it through such claims that user attributes can travel from the IAM to the other parts of the system.
+The user authenticates against an authorization server, which issues the token to the client; the token is then presented to the server that exposes the protected resource. Tokens are often encoded as JSON Web Tokens (JWT), a compact format for representing claims between parties that can be digitally signed \cite{rfc7519}.
+It is through such claims that user attributes can travel from the IAM to the other parts of the system.
 
 In the Authorization Code flow the client first receives a temporary \textit{authorization code} through a redirect and then exchanges it for a token. For public clients, such as command line tools or mobile and desktop applications, this code can be intercepted by a malicious application on the same device and the client has no safe place to store a secret that would prevent its use \cite{rfc7636}.
 Proof Key for Code Exchange (PKCE) closes this gap by generating a random \textit{code verifier} for each client's request and sends only its transformation
@@ -105,12 +105,12 @@ Proof Key for Code Exchange (PKCE) closes this gap by generating a random \texti
 with the authorization request, then discloses the verifier itself only when redeeming the code \cite{rfc7636}.
 An attacker who steals the code will not know the verifier and, since the use of SHA-256 as a one-way function, cannot derive it from the challenge.
 
-Although PKCE was originally designed for native applications, is current best practise to use for all kinds of OAuth clients, including confidential ones \cite{rfc9700}.
+Although PKCE was originally designed for native applications, is current best practice to use for all kinds of OAuth clients, including confidential ones \cite{rfc9700}.
 \subsubsection{Keycloak}
 Keycloak is an open-source IAM based on standard protocols. It supports OpenID Connect, OAuth 2.0 and SAML.
 At its core there are these concepts:
 \begin{itemize}
-    \item \textit{realm:} manages a set of user, credentials, roles and groups;
+    \item \textit{realm:} manages a set of users, credentials, roles and groups;
     \item \textit{client:} an entity that can request to authenticate a user;
     \item \textit{protocol mapper:} it allows to select which claims are stored in the issued tokens.
 \end{itemize}
@@ -133,15 +133,15 @@ More specifically, servers can offer to clients
 \end{itemize}
 And clients may offer, on the other end, \textbf{\textit{Elicitation}}, that is server-initiated requests for additional information from users.
 
-However, in any situation, since the powerful capabilities through arbitrary data access and code execution, an implementor \textit{must} carefully address \textbf{user explicit consent and} persistent \textbf{control} over what data is shared; \textbf{data privacy}, taking the appropriate measures, and ensuring that hosts must obtain explicit user consent before exposing data to servers; last, but not least, \textbf{tool safety}, since every tool represent an \textit{\textbf{arbitrary code execution}}.
+However, in any situation, since the powerful capabilities through arbitrary data access and code execution, an implementor \textit{must} carefully address \textbf{user explicit consent and} persistent \textbf{control} over what data is shared; \textbf{data privacy}, taking the appropriate measures, and ensuring that hosts must obtain explicit user consent before exposing data to servers; last, but not least, \textbf{tool safety}, since every tool represents an \textit{\textbf{arbitrary code execution}}.
 
 For our purposes, MCP provides not only a resource server, but also the legitimate channel through which the agent asks for a document: the server owns the decryption logic and returns only the content that the policy allows. The idea is to offer to agents a black box to interact with, so they would never handle sensitive information or at least they would not be capable to retrieve what it is not them permitted.
 \subsection{Hook-Based Interception in AI Coding Agents}
-Many coding agents expose \textbf{\textit{hooks}}, i.e. user-defined command that the agent's runtime execute at precise points of its lifecycle, such as before a tool call (\code{PreToolUse}), which can also block the call \cite{claudehooks,copilothooks}.
+Many coding agents expose \textbf{\textit{hooks}}, i.e. user-defined command that the agent's runtime executes at precise points of its lifecycle, such as before a tool call (\code{PreToolUse}), which can also block the call \cite{claudehooks,copilothooks}.
 In Claude Code, for instance, the hook receives the description of the event as JSON on standard input (tool name and arguments) and answers with a decision: allow the call, deny it with a reason, rewrite its input (\code{updatedInput}) or add context for the model (\code{additionalContext}).
 
 The crucial property is where the hook runs. An instruction written in a prompt or in a \code{skill} is only text that the model reads: it may be ignored, misinterpreted or even overridden by a prompt injection \cite{debenedetti2025defeating}, so it cannot be a security control.
 A hook is, instead, executed at runtime \textit{outside} the model's reasoning, hence its decision does not depend on the model's cooperation. This is why \textbf{we implement enforcement as a hook} and use \textbf{skills}, informationally, \textbf{only to explain to the agent \textit{why} a read was replaced}.
 
 Hooks are however not uniform across vendors. Copilot CLI, for example, documents a similar \code{preToolUse} event with a \code{permissionDecision} field, but it names the field that rewrites the arguments differently (\code{modifiedArgs}) and supports both camelCase and PascalCase formats \cite{copilothooks}.
-Moreover, some channels are not reliably delivered in practise (see the adapters in Section \ref{System Design}). This heterogeneity motivates the per-agent adapters of our design.
+Moreover, some channels are not reliably delivered in practice (see the adapters in Section \ref{System Design}). This heterogeneity motivates the per-agent adapters of our design.

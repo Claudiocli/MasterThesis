@@ -4,13 +4,13 @@ The main problem that this thesis aims to solve comes from a consideration while
 Even if this topic could be an argument of discussion by itself, many perplexities arise when we think how data is exchanged considering AI agents actively inside the attack surface.
 
 In particular, the problem is that AI agents are not able to distinguish between sensitive and non-sensitive data and, furthermore, they are not able to understand the context of the data they are processing. This means that if an AI agent is given access to sensitive data, it could potentially leak that data to an attacker, either intentionally or unintentionally.
-Of course, it is imperative to also consider the intrinsic vulnerability of AI agents to prompt injection attacks \cite{debenedetti2025defeating}, which could be just another mean to the exfiltration of sensitive data as aforementioned.
+Of course, it is imperative to also consider the intrinsic vulnerability of AI agents to prompt injection attacks \cite{debenedetti2025defeating}, which could be just another means to the exfiltration of sensitive data as aforementioned.
 
-One method to mitigate this problem would be to utilize cryptography, but that alone comes with its own set of challenges. More in detail, both an AI agent and a user cannot benefit from data that is encrypted with a symmetric key: both of them would require a decryption of said  data, otherwise they would not be able even to understand it, let alone use it.
+One method to mitigate this problem would be to utilize cryptography, but that alone comes with its own set of challenges. More in detail, both an AI agent and a user cannot benefit from data that is encrypted with a symmetric key: both of them would require a decryption of said data, otherwise they would not be able even to understand it, let alone use it.
 
 One possible alternative could be Homomorphic Encryption and, surely, it is a very promising topic, but as of today its computational limitations make it not suitable for a real-world scenario, especially if we consider the amount of data that an AI agent should process.
 
-Another approach to achieve more security in a scenario that involves a LLM could be Trusted Execution Environments, but here lies the need (thus the problem) to ensure that the AI agent is running in a trusted environment, which is not always possible, especially if we consider that the AI agent could be running on a remote server or in a cloud environment.
+Another approach to achieve more security in a scenario that involves an LLM could be Trusted Execution Environments, but here lies the need (thus the problem) to ensure that the AI agent is running in a trusted environment, which is not always possible, especially if we consider that the AI agent could be running on a remote server or in a cloud environment.
 
 Hereby we'll expand on the limitations of both Homomorphic Encryption and Trusted Execution Environments, to better understand and define the problem we are trying to solve.
 \subsubsection{Limitations of Homomorphic Encryption}
@@ -25,7 +25,7 @@ since it is not simply represented as a small-degree polynomial.
 \end{quote}
 They proposed a scheme that allows to perform approximate computations on encrypted data, not without open problems, like the need to convert said scheme in a fully homomorphic scheme using bootstrapping. This problem was later addressed by \citeauthor{de2025encryptedllm} who proposed a GPU-based workflow by extending the capabilities of OpenFHE \cite{al2022openfhe}.
 
-Said implementations is undoubtedly a great step forward towards practical encrypted LLM, but it has still non trivial limitations:
+Said implementation is undoubtedly a great step forward towards practical encrypted LLM, but it has still non trivial limitations:
 \begin{quote}
     Although promising given the massive overheads involved in both LLMs
     and FHE (Fully Homomorphic Encryption), this is still far from practical for real-world usage,
@@ -34,13 +34,13 @@ Said implementations is undoubtedly a great step forward towards practical encry
     chatbots or Q/A tasks, which are more demanding in terms
     of responsiveness).
 \end{quote}
-The main problem is that, even with a GPU-accelerated implementation, the bootstrap overhead (also in combination with the LLM inference overhead) is still too high to be considered practical in a every day scenario.
-To this we have to take in account also that by approximating the functions needed to have LLM inference we are introducing a source of error that translates into a loss of accuracy in the final result.
-Both of this factors alone make Homomorphic Encryption, as per today, not viable to be used in application such as chatbot or coding agents and it is clear why Attribute-Based Encryption could fill the gap in this point and time by providing security precisely where the FHE, at the moment, cannot provide.
+The main problem is that, even with a GPU-accelerated implementation, the bootstrap overhead (also in combination with the LLM inference overhead) is still too high to be considered practical in an everyday scenario.
+To this we have to take into account also that by approximating the functions needed to have LLM inference we are introducing a source of error that translates into a loss of accuracy in the final result.
+Both of these factors alone make Homomorphic Encryption, as per today, not viable to be used in applications such as chatbots or coding agents and it is clear why Attribute-Based Encryption could fill the gap in this point and time by providing security precisely where the FHE, at the moment, cannot provide.
 \subsubsection{Limitations of Trusted Execution Environments}
-Trusted Execution Environments, as the name suggests, are trusted environment where it is possible to execute critical operation and, in the context of prompt injection and LLM, potentially separate a network or an entire device from the execution of malicious actions by the agent that, in fact, would only be relegated in a sandbox.
+Trusted Execution Environments, as the name suggests, are trusted environments where it is possible to execute critical operations and, in the context of prompt injection and LLM, potentially separate a network or an entire device from the execution of malicious actions by the agent that, in fact, would only be relegated in a sandbox.
 
-\citeauthor{geppert2022trusted} define TEEs as following:
+\citeauthor{geppert2022trusted} define TEEs as follows:
 \begin{quote}
     TEEs [...] are defined as tamper-resistant processing environments that run on a separation kernel.
     Remote verification makes the technology suitable for cloud
@@ -50,33 +50,33 @@ Trusted Execution Environments, as the name suggests, are trusted environment wh
     organization does not have direct access to this hardware.
 \end{quote}
 
-In the cloud computing scenario this sort of infrastructure is already offered by providers like Google, Amazon, and Microsoft \cite{geppert2022trusted}, but this would not apply to some organization that don't want to rely on external provider. This is extremely crucial even when talking of LLMs, since if an organization opted to rely on third party agents (i.e. Claude Code, Codex, etc...) it would rely to this third party also all the security assumptions that arise.
+In the cloud computing scenario this sort of infrastructure is already offered by providers like Google, Amazon, and Microsoft \cite{geppert2022trusted}, but this would not apply to some organizations that don't want to rely on external providers. This is extremely crucial even when talking of LLMs, since if an organization opted to rely on third party agents (e.g. Claude Code, Codex, etc.) it would rely to this third party also all the security assumptions that arise.
 
-To better explain this concept, by considering the use of a TEE provided by some provider, an organization would not have any control on \textit{how} its own data are manipulated. It is obvious that in most cases this is not an acceptable risk and many would resort to a "home-made" solution, like training its own LLM; this issue, although, could be mitigated if we consider a situation where only pre-approved data can be "sent out", thus the application of Attribute-Based Encryption and the not suitability of TEE in every scenario.
+To better explain this concept, by considering the use of a TEE provided by some provider, an organization would not have any control on \textit{how} its own data are manipulated. It is obvious that in most cases this is not an acceptable risk and many would resort to a ``home-made'' solution, like training its own LLM; this issue, although, could be mitigated if we consider a situation where only pre-approved data can be "sent out", thus the application of Attribute-Based Encryption and the not suitability of TEE in every scenario.
 
 Summarizing, even though TEEs \textquote[\cite{han2026automated}]{minimizes potential security issues such as data leakage, unauthorized access, code tampering, and software-based attacks}, they do not take in consideration the cases in which a company does want to fine grain the data that escape the company's domain.
 \subsection{Related Works}\label{related}
 Recent works on the security of LLM agents were released with the aim of constraining what an AI agent may do, rather than what it may read.
 
-We can group those related work into four aspects, each of which addresses a part of the problem tackled in this work, but none of which, to the best of our knowledge, combines per-section cryptographic enforcement with the identity of both user and agent.
+We can group those related work into four aspects, each of which addresses a part of the problem tackled in this work, but none of which, to the best of our knowledge, combines per-section cryptographic enforcement with the identity of both user and agent (see Table \ref{tab:related}).
 
 \paragraph{Constraining what the agent may do.}
-Several proposal limit the \emph{actions} of an agent, rather than the data it can read. CaMeL \cite{debenedetti2025defeating} separates control flow and data flow, so that untrusted content cannot alter the plan of the agent.
+Several proposals limit the \emph{actions} of an agent, rather than the data it can read. CaMeL \cite{debenedetti2025defeating} separates control flow and data flow, so that untrusted content cannot alter the plan of the agent.
 
 \paragraph{Access control for retrieval and tool use.}
-Retrieval-augmented generation (RAG) \cite{bhatt2025enterpriseaienforceparticipantaware} systems and MCP servers commonly enforce permissions with ACLs or ABAC at application layer \cite{nist800162, bhatt2025enterpriseaienforceparticipantaware}.
+Retrieval-augmented generation (RAG) \cite{bhatt2025enterpriseaienforceparticipantaware} systems and MCP servers commonly enforce permissions with ACLs or ABAC at the application layer \cite{nist800162, bhatt2025enterpriseaienforceparticipantaware}.
 Those designs store a policy in a database's row that the same service evaluates and can still silently bypass.
 The document is in plaintext or encrypted with a key held onto the same service, but in PABEL the policy is bound to the ciphertext, thus a file copied outside the system stays unreadable.
 
 \paragraph{Identity of agents.}
 Authentication of agents is being discussed in the OAuth/OpenID community \cite{oauth-ai-agents-on-behalf-of-user-02} and in the MCP authorization specification \cite{mcpspec}.
-Existing proposal identify a client acting on behalf of a user, but the resulting identity is used to authorize API calls and not as an attribute that enters a cryptographic policy.
+Existing proposals identify a client acting on behalf of a user, but the resulting identity is used to authorize API calls and not as an attribute that enters a cryptographic policy.
 Using the harness as an attribute of the key is, to our knowledge, specific to this work.
 
 \paragraph{Cryptographic approaches.}
-ABE has been proposed for sharing data in untrusted environments and also implemented in various libraries such OpenABE \cite{openabe}.
+ABE has been proposed for sharing data in untrusted environments and also implemented in various libraries such as OpenABE \cite{openabe}.
 It was found no work that applies it to the interaction between a user and an AI agent.
-Homomorphic encryption and TEEs, discussed above, protect specifically the \emph{computation}, but not the choice of what is "released" to a third-party model.
+Homomorphic encryption and TEEs, discussed above, protect specifically the \emph{computation}, but not the choice of what is ``released'' to a third-party model.
 
 \begin{table}[htbp]
   \centering
@@ -104,7 +104,7 @@ The actors, with their own goals, involved in the system are:
     \item \textbf{User:} the user is the person that wants to use an AI agent to process a document. The user has a set of attributes that define their access rights to the document.
     \item \textbf{AI Agent:} the AI agent is the entity that retrieves and processes the document. The AI agent has a set of attributes that define its access rights to the document.
     \item \textbf{Company:} the company is the entity that owns the document and defines the access policy for it, alongside the attributes of the users and the AI agents. The company is responsible for ensuring that the access policy is enforced and that the sensitive data is protected.
-    \item \textbf{IT/Cybersec:} the company's departments responsible for the security of the documents (i.e. encrypting, authorizing and auditing) and the company altogether
+    \item \textbf{IT/Cybersec:} the company's departments responsible for the security of the documents (i.e. encrypting, authorizing and auditing) and the company altogether.
 \end{itemize}
 
 \subsection{Assumptions}\label{Assumptions}
@@ -120,7 +120,7 @@ In this section we'll describe what entities are considered as adversary.
 By default, we assume the worst case scenario: both AI agent and its Vendor are not trusted, nor the user itself.
 Mainly, we can differentiate three different threat entities:
 \begin{itemize}
-    \item \textbf{AI agent / Vendor:} the agent itself can be "too curious", it can be compromised or worse, its vendor can actively try to use customer data for its own goals (see \ref{Context and Motivations}). It's important to assume the worst case scenario, and to don't trust the model.
+    \item \textbf{AI agent / Vendor:} the agent itself can be ``too curious'', it can be compromised or worse, its vendor can actively try to use customer data for its own goals (see Section \ref{Context and Motivations}). It's important to assume the worst case scenario, and not to trust the model.
     \item \textbf{User:} both by error and intentionally, a user could try to use its AI agent to read something outside the user's authorization level.
     \item \textbf{Attacker:} an external entity that could also intercept traffic data and, possibly, forge malicious content.
 \end{itemize}
@@ -130,11 +130,11 @@ It's also important to note that there are goals outside this work's scope such 
 \begin{itemize}
     \item \textbf{OS/Endpoint already compromised:} if an attacker has already access to the machine, it is quite easy to see how this system cannot ensure its premises.
     \item \textbf{Secure storage of CP-ABE master key:} the CP-ABE master key is assumed to be protected by the company through appropriate measures to store it safely; its compromise would void every guarantee of the system.
-    \item \textbf{Agent behaviour post reception of confidential data:} it is impossible for this system to control what an agent will do to a file once received. After the reception of the file, adequately decrypted, it is responsibility of the user what will happen to the data.
+    \item \textbf{Agent behaviour post reception of confidential data:} it is impossible for this system to control what an agent will do to a file once received. After the reception of the file, adequately decrypted, it is the responsibility of the user what will happen to the data.
     \item \textbf{DoS attacks:} this system does not guarantee the availability, but the adequate confidentiality of data.
 \end{itemize}
 \subsection{Security Goals}
 The end goal of this work is to provide a simple way to handle sensitive data with a fine-grained access control enforced by a company, such that its own employee could not provide leaks whenever they use an AI agent beyond their authorization, since the access control mentioned above.
-This allow also to audit each and every operations on encrypted files, that is offering an invaluable tool for Cybersec/IT departments, which could easily track any eventual misbehaviour.
+This allow also to audit each and every operation on encrypted files, that is offering an invaluable tool for Cybersec/IT departments, which could easily track any eventual misbehaviour.
 
-Our work certainly benefit corporate environments, but also any environment where it is wanted to limit what agents can see and therefore where more controlled access is needed, whit a consequent help on data leak control.
+Our work certainly benefits corporate environments, but also any environment where it is wanted to limit what agents can see and therefore where more controlled access is needed, with a consequent help on data leak control.

@@ -5,8 +5,12 @@
 \usepackage[english]{babel}
 \usepackage[left=3.5cm,right=2.5cm,top=2.5cm,bottom=2.5cm]{geometry}
 \linespread{1.5}
+\emergencystretch=2em
 \usepackage{mathptmx}
 \usepackage{courier}
+\usepackage{microtype}
+\usepackage{enumitem}
+\setlist{itemsep=0pt,parsep=0pt,topsep=6pt plus 2pt minus 2pt,partopsep=0pt}
 \usepackage{amsmath,amssymb}
 \usepackage{graphicx}
 \usepackage{booktabs}
@@ -21,6 +25,9 @@
 \usepackage[font=footnotesize]{caption}
 
 \addbibresource{bibliografia.bib}
+\setcounter{biburlnumpenalty}{100}
+\setcounter{biburlucpenalty}{100}
+\setcounter{biburllcpenalty}{100}
 \hypersetup{hidelinks}
 
 \lstdefinestyle{mystyle}{
@@ -84,12 +91,12 @@
 % \begin{abstract}
 % AI coding agents can send the content of the files they read to a third-party model provider and, once data leaves the organization, trusting the agent or the vendor offers no guarantee.
 % This thesis presents PABEL, a system that enforces access to documents via a cryptographic approach: files are encrypted with Ciphertext-Policy Attribute-Based Encryption, section by section, each with its own policy.
-% Said policy can be satisfied only by the combined attributes of both the user \emph{and} the specific agent installation acting on their behald.
+% Said policy can be satisfied only by the combined attributes of both the user \emph{and} the specific agent installation acting on their behalf.
 
 % An MCP server performs all decryptions, Keycloak authenticates both parties and a connector on the client machine intercepts file accesses through the hooks of the agent.
-% The latter will not hold any key and recieves only the section its pair may read.
+% The latter will not hold any key and receives only the section its pair may read.
 
-% We contribuited to a port of OpenABE to OpenSSL 4, RELIC 0.7 and C++17.
+% We contributed to a port of OpenABE to OpenSSL 4, RELIC 0.7 and C++17.
 % \end{abstract}
 \newpage
 \tableofcontents
