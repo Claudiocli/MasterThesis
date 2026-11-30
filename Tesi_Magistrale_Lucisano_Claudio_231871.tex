@@ -1,0 +1,23 @@
+% PDF/A-2b version of the thesis: same content and layout as main.tex.
+% Build:  latexmk -lualatex Tesi_Magistrale_Lucisano_Claudio_231871.tex
+\DocumentMetadata{
+  pdfstandard = a-2b,
+  pdfversion  = 1.7,
+}
+\makeatletter
+\AtBeginDocument{%
+  \hypersetup{pdftitle={PABEL: Plugin ABE for LLM},pdfauthor={Claudio Lucisano}}%
+  % \DocumentMetadata loads newer kernel code that replaces the caption layout of the
+  % caption package (font=footnotesize, spacing): put the package's own one back.
+  \let\@makecaption\caption@makecaption
+  % The Nexora figures in media/image are PDFs with non-embedded fonts, which PDF/A
+  % does not allow: when pdfa/<same path> exists, that version is used instead.
+  \let\PABEL@includegraphics\includegraphics
+  \renewcommand\includegraphics[2][]{%
+    \IfFileExists{pdfa/#2}%
+      {\PABEL@includegraphics[#1]{pdfa/#2}}%
+      {\PABEL@includegraphics[#1]{#2}}%
+  }%
+}
+\makeatother
+\input{main}
