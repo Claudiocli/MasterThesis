@@ -1,16 +1,16 @@
 \subsection{Summary}
-This work remarks how every innovation comes with perplexities, especially when talking about security and privacy.
-It was clear from the beginning that there is a lack of measures to ensure data privacy and control over useful and powerful tools as LLMs and agents in general.
+This work highlights how every innovation comes with concerns, especially when talking about security and privacy.
+It was clear from the beginning that there is a lack of measures to ensure data privacy and control over useful and powerful tools such as LLMs and agents in general.
 
-Although there are other means to protect a file's confidentiality, there is yet a need to ensure said confidentiality when talking of AI models and third parties.
-Indeed, the observation that started this thesis, that is having zero trust for both AI agent and its vendor, remains an open problem for enterprises and private customer alike.
-It is important to state that, the vendors, should provide more measures to handle agents and, preferably, standardize those in a way more advanced works could be based on a more model-agnostic approach.
+Although there are other means to protect a file's confidentiality, there is still a need to ensure said confidentiality when talking about AI models and third parties.
+Indeed, the observation that started this thesis, that is, having zero trust in both the AI agent and its vendor, remains an open problem for enterprises and private customers alike.
+It is important to state that the vendors should provide more measures to handle agents and, preferably, standardize them in a way that allows more advanced work to be based on a more model-agnostic approach.
 
-Ultimately, the hope of this work is to offer a solution to one important problem like the confidentiality over our own machine, that, now more than ever, needs to be protected, not only from what lies over the internet and other devices, but also from the potential threats that come from within ourselves.
+Ultimately, the hope of this work is to offer a solution to one important problem like the confidentiality of our own machines, which, now more than ever, need to be protected, not only from what lies on the internet and other devices, but also from the potential threats that come from within ourselves.
 \subsection{Results}
-PABEL meets its main goal on the tested configuration (Table \ref{tab:eval-summary}):
+PABEL meets its main goal in the tested configuration (Table \ref{tab:eval-summary}):
 the sections released matched the expected ones in all the 18 reads of the complete deployment, that is six user--agent pairs on three documents (Table \ref{tab:eval-matrix}).
-Of the considered attack scenarios all were blocked, but the eight probes showed that the interception can be bypassed by variants of the same attacks, without exposing protected documents (that remain ciphertext).
+Of the considered attack scenarios all were blocked, but the eight probes showed that the interception can be bypassed by variants of the same attacks, without exposing protected documents (which remain ciphertext).
 
 The overhead introduced is acceptable and the server-side guarantees hold.
 Finally, this work contributed to the open source community by providing an upgrade of OpenABE \cite{openabefork}.
@@ -18,9 +18,9 @@ Finally, this work contributed to the open source community by providing an upgr
 \subsection{Future Development}\label{Future Development}
 The implementation described in this work is a proof of concept and some of its choices do not reflect the deployment envisaged for a real organization.
 
-Ideally, network traffic will travel inside a VPN and documents will be able to be decrypted not only from a client machine, but they may be chosen directly from a server, say, via an identifier.
+Ideally, network traffic will travel inside a VPN and documents will be able to be decrypted not only from a client machine, but also chosen directly from a server, say, via an identifier.
 
-As per today, the distance from the target deployment is summarized in the following table.
+As of today, the distance from the target deployment is summarized in the following table.
 \begin{table}[htbp]
   \centering
   \begingroup\linespread{1.0}\small
