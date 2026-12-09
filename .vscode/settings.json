@@ -28,12 +28,12 @@
   ],
   "latex-workshop.latex.recipes": [
     {
-      "name": "main.pdf + PDF/A (lualatexmk)",
-      "tools": ["lualatexmk", "lualatexmk PDF/A"]
-    },
-    {
       "name": "latexmk (lualatex)",
       "tools": ["lualatexmk"]
+    },
+    {
+      "name": "main.pdf + PDF/A (lualatexmk)",
+      "tools": ["lualatexmk", "lualatexmk PDF/A"]
     }
   ],
   "latex-workshop.latex.recipe.default": "first"
